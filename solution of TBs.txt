@@ -1,0 +1,43 @@
+Secure Email Keyword Finder & AI Summarizer
+
+
+-> Storage/DB: Microsoft SQL Server Enterprise (FileTable/FILESTREAM).
+
+-> Web Server: Microsoft IIS.
+
+-> AI Engine: NVIDIA AI Enterprise (On-prem).
+
+-> Backend: .NET (C#).
+
+
+
+=> Workflow Steps
+-> Infrastructure: Setup Windows Server, SQL Enterprise, and NVIDIA GPUs.
+-> Upload: .NET Backend receives the 1TB file and stores it securely inside SQL Server using FILESTREAM.
+-> Search: Create a SQL Full-Text Index to query data instantly using T-SQL.
+-> AI Summary: Backend fetches text from SQL and sends it to the local NVIDIA Enterprise server for summarization.
+
+Security Verdict:
+Yes, it is highly secure. Data stays on-prem (no internet transfer), is encrypted at rest (TDE), and benefits from commercial liability/support 
+from Microsoft and NVIDIA.
+
+=> Pros and Cons
+
+Pros:
+
+Liability: Vendors are legally responsible for security.
+Compliance: Meets strict "Supported Commercial Software" audit requirements.
+Integration: Tightly integrated with the Windows ecosystem.
+
+Cons:
+
+Cost: Very expensive licensing (tens of thousands annually).
+Lock-in: Locked into the Microsoft ecosystem.
+Complexity: FILESTREAM configuration for large files is complex.
+
+
+
+
+My Advice:
+If your legal/IT team strictly forbids "Open Source Software," use C#.
+If they only care about the Database and AI being commercial, use Python.

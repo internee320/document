@@ -1,0 +1,42 @@
+The core concept to understand is that AI doesn't "guess" like a human. It calculates probabilities based on history.
+
+Think of the AI like a very smart student who has studied your past homework (the Dataset). When you give it a new question (a new input), it answers based on what usually happened in the past.
+
+Here is exactly how the AI makes recommendations for your two specific datasets.
+
+Dataset 1: Procurement (Legal Advice)
+Goal: Predict how much to budget and which supplier to choose.
+
+The Data You Have:
+tender_no, tender_description, agency, award date, tender_details_status, supplier name, awarded amount
+
+How the AI "Thinks":
+It looks for patterns in the Text (tender_description vs awarded amount):
+The AI reads thousands of rows. It notices that whenever the description contains the word "Litigation", the awarded amount is usually $100,000+.
+But when the description says "Consulting", the awarded amount is usually $20,000.
+Recommendation: When you type "Need litigation help," the AI immediately calculates: Budget ~$110,000.
+It looks for relationships between Agencies and Suppliers (agency vs supplier name):
+The AI sees that the "Police Department" hires "Law Firm A" 80% of the time.
+It sees that "Transport Authority" hires "Law Firm B" 90% of the time.
+Recommendation: When a new tender comes from the "Transport Authority," the AI recommends "Law Firm B" as the likely winner/supplier.
+It calculates timing (award date vs tender_details_status):
+The AI calculates that, on average, it takes 60 days from posting to award.
+Recommendation: If today is Day 50 and status is "Open," the AI alerts you: "This tender is about to close."
+Dataset 2: Store (Sales & Inventory)
+Goal: Predict how many items to order and which products will sell.
+
+The Data You Have:
+Order Date, Ship Date, Customer Name, segment, city, state, product id, category, sub-category, sales, quantity, discount, profit, shipping cost, order priority
+
+How the AI "Thinks":
+It finds Seasonal Trends (Order Date vs quantity):
+The AI looks at the Order Date. It sees that every year in December, the quantity sold for Sub-Category: Wrapping Paper goes up by 500%.
+It sees that in August, Sub-Category: Binders goes up (Back-to-school season).
+Recommendation: On November 1st, the AI predicts: "Order 5,000 units of Wrapping Paper now."
+It finds Regional Preferences (city/state vs product id):
+The AI notices that customers in State: Texas buy Category: Hats much more than customers in State: Maine.
+Recommendation: When a store in Texas asks for inventory suggestions, the AI pushes "Hats." When a store in Maine asks, it pushes "Coats."
+It optimizes Profit (discount vs profit):
+The AI runs a calculation: *"When we offer a Discount of 20%, the Profit drops to negative."*
+*"When we offer a Discount of 5%, Sales increase but Profit stays positive."*
+Recommendation: "Do not discount products by more than 5%."
